@@ -1,32 +1,36 @@
-/* =====================================================
-   DFC 2.0
-   Base + Navbar
-===================================================== */
+/* ======================================================
+                DFC 2.0
+====================================================== */
+
+/* RESET */
 
 *{
+
     margin:0;
     padding:0;
     box-sizing:border-box;
+
 }
 
 html{
+
     scroll-behavior:smooth;
+
 }
 
 :root{
 
-    --preto:#0a0a0a;
-    --preto2:#121212;
+    --preto:#0b0b0b;
+    --preto-secundario:#141414;
 
-    --branco:#f5f5f5;
+    --branco:#f8f8f8;
 
-    --cinza:#bdbdbd;
+    --cinza:#bfbfbf;
 
-    --dourado:#c9a86a;
+    --dourado:#c7a46a;
+    --dourado-hover:#d9b67d;
 
-    --douradoHover:#d8b77d;
-
-    --borda:rgba(201,168,106,.18);
+    --borda:rgba(199,164,106,.18);
 
 }
 
@@ -40,9 +44,44 @@ body{
 
     overflow-x:hidden;
 
+    background-image:
+    radial-gradient(circle at top right,
+    rgba(199,164,106,.08),
+    transparent 35%),
+
+    radial-gradient(circle at bottom left,
+    rgba(255,255,255,.03),
+    transparent 30%);
+
+}
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at 15% 20%,
+    rgba(199,164,106,.05),
+    transparent 28%),
+
+    radial-gradient(circle at 90% 70%,
+    rgba(255,255,255,.025),
+    transparent 30%);
+
+    pointer-events:none;
+
+    z-index:-1;
+
 }
 
-/* ========================= NAVBAR ========================= */
+
+/* ======================================================
+                    NAVBAR
+====================================================== */
 
 .navbar{
 
@@ -62,11 +101,13 @@ body{
 
     padding:22px 8%;
 
-    background:rgba(10,10,10,.88);
+    background:rgba(8,8,8,.75);
 
-    backdrop-filter:blur(12px);
+    backdrop-filter:blur(18px);
 
-    border-bottom:1px solid var(--borda);
+    border-bottom:1px solid rgba(255,255,255,.05);
+
+    transition:.4s;
 
     z-index:999;
 
@@ -76,11 +117,15 @@ body{
 
     color:var(--dourado);
 
-    font-size:34px;
+    font-size:36px;
 
-    letter-spacing:3px;
+    letter-spacing:4px;
 
     font-weight:700;
+
+    text-shadow:
+
+    0 0 20px rgba(199,164,106,.15);
 
 }
 
@@ -94,19 +139,19 @@ body{
 
 .menu a{
 
-    color:var(--branco);
+    color:white;
 
     text-decoration:none;
 
     font-size:15px;
 
+    font-weight:500;
+
     letter-spacing:1px;
 
-    text-transform:uppercase;
+    position:relative;
 
     transition:.35s;
-
-    position:relative;
 
 }
 
@@ -116,23 +161,19 @@ body{
 
     position:absolute;
 
+    bottom:-8px;
+
+    left:50%;
+
     width:0;
 
     height:2px;
 
-    left:0;
-
-    bottom:-8px;
-
     background:var(--dourado);
 
+    transform:translateX(-50%);
+
     transition:.35s;
-
-}
-
-.menu a:hover{
-
-    color:var(--dourado);
 
 }
 
@@ -142,7 +183,164 @@ body{
 
 }
 
-/* ========================= BOTÕES ========================= */
+.menu a:hover::after{
+
+    width:100%;
+
+}
+
+
+/* ======================================================
+                    HERO
+====================================================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:90px;
+
+    padding:150px 8% 100px;
+
+    position:relative;
+
+}
+
+.texto{
+
+    flex:1;
+
+}
+
+.subtitulo{
+
+    color:var(--dourado);
+
+    font-size:14px;
+
+    letter-spacing:6px;
+
+    text-transform:uppercase;
+
+    font-weight:600;
+
+}
+
+.texto h1{
+
+    font-size:82px;
+
+    line-height:1.05;
+
+    letter-spacing:-3px;
+
+    font-weight:700;
+
+    margin:30px 0;
+
+}
+
+.texto h1 span{
+
+    color:var(--dourado);
+
+}
+
+.texto p{
+
+    max-width:620px;
+
+    color:var(--cinza);
+
+    font-size:21px;
+
+    line-height:2;
+
+    margin-bottom:50px;
+
+}
+
+.imagem{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+.imagem{
+
+    position:relative;
+
+}
+
+
+.imagem::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+
+    height:420px;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(199,164,106,.15),
+
+        transparent 70%
+
+    );
+
+    filter:blur(70px);
+
+    z-index:-1;
+
+}
+
+.imagem img{
+
+    width:100%;
+
+    max-width:520px;
+
+    border-radius:35px;
+
+    border:1px solid rgba(255,255,255,.06);
+
+    box-shadow:
+
+    0 35px 80px rgba(0,0,0,.55),
+
+    0 0 80px rgba(199,164,106,.08);
+
+    transition:.45s;
+
+}
+
+.imagem img:hover{
+
+    transform:translateY(-10px) scale(1.01);
+
+}
+
+/* ======================================================
+                    BOTÕES
+====================================================== */
 
 .botao{
 
@@ -152,29 +350,24 @@ body{
 
     justify-content:center;
 
-    padding:16px 36px;
-
-    border-radius:50px;
+    padding:18px 36px;
 
     background:var(--dourado);
 
-    color:var(--preto);
+    color:#111;
 
-    font-weight:600;
+    font-weight:700;
 
     text-decoration:none;
 
+    border-radius:12px;
+
     transition:.35s;
 
-}
-
-.botao:hover{
-
-    background:var(--douradoHover);
-
-    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(199,164,106,.25);
 
 }
+
 
 .botao-secundario{
 
@@ -184,13 +377,13 @@ body{
 
     justify-content:center;
 
-    padding:16px 36px;
-
-    border-radius:50px;
+    padding:18px 36px;
 
     border:1px solid var(--dourado);
 
-    color:var(--branco);
+    border-radius:12px;
+
+    color:white;
 
     text-decoration:none;
 
@@ -202,228 +395,30 @@ body{
 
     background:var(--dourado);
 
-    color:var(--preto);
-
-}
-/* ========================= HERO ========================= */
-
-.hero{
-
-    min-height:100vh;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:140px 8% 80px;
-
-    gap:80px;
+    color:#111;
 
 }
 
-.texto{
+.botao:hover{
 
-    flex:1;
+    background:var(--dourado-hover);
 
-}
-
-.subtitulo{
-
-    color:var(--dourado);
-
-    text-transform:uppercase;
-
-    letter-spacing:4px;
-
-    font-size:14px;
-
-    font-weight:600;
+    transform:translateY(-4px);
 
 }
 
-.texto h1{
 
-    font-size:72px;
+/* ======================================================
+                    SERVIÇOS
+====================================================== */
 
-    line-height:1.1;
+.servicos{
 
-    margin:25px 0;
+    padding:120px 8%;
 
-    font-weight:700;
-
-}
-
-.texto h1 span{
-
-    color:var(--dourado);
+    background:var(--preto-secundario);
 
 }
-
-.texto p{
-
-    max-width:620px;
-
-    color:var(--cinza);
-
-    font-size:20px;
-
-    line-height:1.9;
-
-    margin-bottom:45px;
-
-}
-
-.botoes{
-
-    display:flex;
-
-    gap:20px;
-
-    flex-wrap:wrap;
-
-}
-
-.imagem{
-
-    flex:1;
-
-    display:flex;
-
-    justify-content:center;
-
-}
-
-.imagem img{
-
-    width:100%;
-
-    max-width:520px;
-
-    border-radius:25px;
-
-    filter:drop-shadow(0 30px 60px rgba(0,0,0,.5));
-
-}
-
-.texto{
-    width:55%;
-}
-.texto h1{
-    font-size:60ps;
-}
-.texto h2{
-    font-size:28px;
-    font-weight:normal;
-    margin-top:20px;
-}
-.imagem img{
-    width:450px;
-}
-/* ========================= HERO ========================= */
-
-.hero{
-
-    min-height:100vh;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:140px 8% 80px;
-
-    gap:80px;
-
-}
-
-.texto{
-
-    flex:1;
-
-}
-
-.subtitulo{
-
-    color:var(--dourado);
-
-    text-transform:uppercase;
-
-    letter-spacing:4px;
-
-    font-size:14px;
-
-    font-weight:600;
-
-}
-
-.texto h1{
-
-    font-size:72px;
-
-    line-height:1.1;
-
-    margin:25px 0;
-
-    font-weight:700;
-
-}
-
-.texto h1 span{
-
-    color:var(--dourado);
-
-}
-
-.texto p{
-
-    max-width:620px;
-
-    color:var(--cinza);
-
-    font-size:20px;
-
-    line-height:1.9;
-
-    margin-bottom:45px;
-
-}
-
-.botoes{
-
-    display:flex;
-
-    gap:20px;
-
-    flex-wrap:wrap;
-
-}
-
-.imagem{
-
-    flex:1;
-
-    display:flex;
-
-    justify-content:center;
-
-}
-
-.imagem img{
-
-    width:100%;
-
-    max-width:520px;
-
-    border-radius:25px;
-
-    filter:drop-shadow(0 30px 60px rgba(0,0,0,.5));
-
-}
-
-/* ========================= TÍTULOS ========================= */
 
 .titulo-secao{
 
@@ -437,34 +432,19 @@ body{
 
     color:var(--dourado);
 
-    letter-spacing:3px;
-
-    font-size:14px;
-
     text-transform:uppercase;
 
-    font-weight:600;
+    letter-spacing:4px;
+
+    font-size:14px;
 
 }
 
 .titulo-secao h2{
 
-    margin-top:18px;
+    font-size:48px;
 
-    font-size:46px;
-
-    color:var(--branco);
-
-}
-
-
-/* ========================= SERVIÇOS ========================= */
-
-.servicos{
-
-    padding:120px 8%;
-
-    background:var(--preto2);
+    margin-top:20px;
 
 }
 
@@ -480,80 +460,94 @@ body{
 
 .card{
 
-    background:#171717;
+    background:linear-gradient(
+        180deg,
+        #1b1b1b,
+        #111
+    );
 
-    padding:40px;
+    border-radius:28px;
 
-    border-radius:22px;
+    padding:45px;
 
-    border:1px solid var(--borda);
+    border:1px solid rgba(255,255,255,.05);
 
-    transition:.35s;
+    overflow:hidden;
+
+    position:relative;
+
+    transition:
+
+    transform .45s,
+
+    box-shadow .45s,
+
+    border .45s;
 
 }
 
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.05),
+
+        transparent
+
+    );
+
+    transition:.8s;
+
+}
+
+.card:hover::before{
+
+    left:120%;
+
+}
+
+
+
 .card:hover{
 
-    transform:translateY(-12px);
+    transform:translateY(-14px);
 
     border-color:var(--dourado);
+
+    box-shadow:
+
+    0 35px 70px rgba(0,0,0,.45);
 
 }
 
 .card h3{
 
-    color:var(--dourado);
+    font-size:28px;
 
     margin-bottom:18px;
-
-    font-size:24px;
 
 }
 
 .card p{
-
-    color:var(--cinza);
-
-    line-height:1.8;
-
-}
-
-
-/* ========================= SOBRE ========================= */
-
-.sobre{
-
-    padding:120px 8%;
-
-    text-align:center;
-
-}
-
-.sobre span{
-
-    color:var(--dourado);
-
-    letter-spacing:3px;
-
-    text-transform:uppercase;
-
-    font-size:14px;
-
-}
-
-.sobre h2{
-
-    font-size:46px;
-
-    margin:25px 0;
-
-}
-
-.sobre p{
-
-    max-width:900px;
-
-    margin:20px auto;
 
     color:var(--cinza);
 
@@ -562,13 +556,70 @@ body{
 }
 
 
-/* ========================= PORTFÓLIO ========================= */
+/* ======================================================
+                    SOBRE
+====================================================== */
+
+.sobre{
+
+    padding:140px 8%;
+
+}
+
+.sobre-conteudo{
+
+    max-width:900px;
+
+    margin:auto;
+
+    text-align:center;
+
+}
+
+.sobre-conteudo span{
+
+    color:var(--dourado);
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.sobre-conteudo h2{
+
+    font-size:48px;
+
+    margin:22px 0 30px;
+
+}
+
+.sobre-conteudo p{
+
+    color:var(--cinza);
+
+    font-size:18px;
+
+    line-height:2;
+
+    margin-bottom:25px;
+
+}
+
+
+/* ======================================================
+                  PORTFÓLIO
+====================================================== */
 
 .portfolio{
 
-    padding:120px 8%;
+    padding:140px 8%;
 
-    background:var(--preto2);
+    background:#101010;
 
 }
 
@@ -580,34 +631,76 @@ body{
 
     gap:35px;
 
+    margin-top:70px;
+
 }
 
 .portfolio .card{
 
     overflow:hidden;
 
+    padding:0;
+
 }
 
-.portfolio .card img{
+
+.portfolio .card h3{
+
+    padding:25px 25px 10px;
+
+}
+
+.portfolio .card p{
+
+    padding:0 25px 25px;
+
+}
+
+.card img{
 
     width:100%;
 
-    height:220px;
+    height:260px;
+
+    display:block;
 
     object-fit:cover;
 
-    border-radius:15px;
+    border-radius:18px;
 
     margin-bottom:25px;
 
 }
-/* ========================= CONTATO ========================= */
+
+.card:hover img{
+
+    transform:scale(1.03);
+
+    transition:.35s;
+
+}
+
+/* ======================================================
+                    CONTATO
+====================================================== */
 
 .contato{
 
-    padding:120px 8%;
+    padding:150px 8%;
 
     text-align:center;
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        transparent,
+
+        rgba(199,164,106,.04)
+
+    );
 
 }
 
@@ -617,21 +710,23 @@ body{
 
     text-transform:uppercase;
 
-    letter-spacing:3px;
+    letter-spacing:4px;
 
     font-size:14px;
-
-    font-weight:600;
 
 }
 
 .contato h2{
 
-    font-size:48px;
-
     max-width:900px;
 
-    margin:25px auto;
+    margin:30px auto;
+
+    font-size:58px;
+
+    line-height:1.15;
+
+    letter-spacing:-1px;
 
 }
 
@@ -639,22 +734,30 @@ body{
 
     max-width:700px;
 
-    margin:0 auto 45px;
+    margin:auto;
+
+    margin-bottom:45px;
 
     color:var(--cinza);
 
-    line-height:1.8;
+    line-height:2;
+
+    font-size:18px;
 
 }
 
 
-/* ========================= FOOTER ========================= */
+/* ======================================================
+                    FOOTER
+====================================================== */
 
 footer{
 
-    border-top:1px solid var(--borda);
+    padding:80px 8%;
 
-    padding:60px 8%;
+    background:#080808;
+
+    border-top:1px solid var(--borda);
 
     text-align:center;
 
@@ -662,17 +765,17 @@ footer{
 
 .footer-logo h3{
 
+    font-size:36px;
+
     color:var(--dourado);
 
-    font-size:34px;
+    margin-bottom:8px;
 
 }
 
 .footer-logo p{
 
     color:var(--cinza);
-
-    margin-top:8px;
 
 }
 
@@ -682,11 +785,11 @@ footer{
 
     justify-content:center;
 
-    gap:30px;
+    flex-wrap:wrap;
+
+    gap:35px;
 
     margin:35px 0;
-
-    flex-wrap:wrap;
 
 }
 
@@ -715,7 +818,9 @@ footer{
 }
 
 
-/* ========================= WHATSAPP ========================= */
+/* ======================================================
+                  WHATSAPP
+====================================================== */
 
 .whatsapp{
 
@@ -729,15 +834,15 @@ footer{
 
     color:white;
 
-    padding:18px 28px;
+    padding:18px 30px;
 
-    border-radius:999px;
+    border-radius:50px;
 
     text-decoration:none;
 
     font-weight:600;
 
-    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    box-shadow:0 12px 35px rgba(0,0,0,.35);
 
     transition:.35s;
 
@@ -747,135 +852,18 @@ footer{
 
 .whatsapp:hover{
 
-    transform:translateY(-6px);
+    transform:translateY(-5px);
 
 }
 
 
-/* ========================= RESPONSIVO ========================= */
-
-@media(max-width:991px){
-
-    .navbar{
-
-        flex-direction:column;
-
-        gap:25px;
-
-    }
-
-    .menu{
-
-        flex-wrap:wrap;
-
-        justify-content:center;
-
-        gap:20px;
-
-    }
-
-    .hero{
-
-        flex-direction:column;
-
-        text-align:center;
-
-        padding-top:180px;
-
-    }
-
-    .texto h1{
-
-        font-size:48px;
-
-    }
-
-    .texto p{
-
-        margin:auto;
-
-        margin-bottom:40px;
-
-    }
-
-    .botoes{
-
-        justify-content:center;
-
-    }
-
-    .imagem img{
-
-        max-width:380px;
-
-    }
-
-    .cards{
-
-        grid-template-columns:1fr;
-
-    }
-
-    .portfolio-container{
-
-        grid-template-columns:1fr;
-
-    }
-
-    .contato h2{
-
-        font-size:36px;
-
-    }
-
-}
-
-
-@media(max-width:600px){
-
-    .texto h1{
-
-        font-size:38px;
-
-    }
-
-    .titulo-secao h2{
-
-        font-size:32px;
-
-    }
-
-    .sobre h2{
-
-        font-size:32px;
-
-    }
-
-    .contato h2{
-
-        font-size:30px;
-
-    }
-
-    .whatsapp{
-
-        right:15px;
-
-        bottom:15px;
-
-        padding:15px 22px;
-
-    }
-
-}
-
-/* =====================================================
-                    BLOG DFC
-===================================================== */
+/* ======================================================
+                    BLOG
+====================================================== */
 
 .hero-blog{
 
-    padding:180px 8% 100px;
+    padding:170px 8% 100px;
 
     text-align:center;
 
@@ -895,17 +883,13 @@ footer{
 
     font-size:14px;
 
-    font-weight:600;
-
 }
 
 .hero-blog h1{
 
-    font-size:58px;
+    font-size:56px;
 
     margin:25px 0;
-
-    line-height:1.2;
 
 }
 
@@ -913,17 +897,15 @@ footer{
 
     color:var(--cinza);
 
-    font-size:20px;
+    line-height:2;
 
-    line-height:1.8;
+    font-size:19px;
 
 }
 
-/* ========================= LISTA ========================= */
-
 .lista-artigos{
 
-    padding:20px 8% 120px;
+    padding:80px 8%;
 
 }
 
@@ -931,19 +913,17 @@ footer{
 
     display:grid;
 
-    grid-template-columns:420px 1fr;
+    grid-template-columns:380px 1fr;
 
-    gap:45px;
+    gap:40px;
 
-    background:#171717;
+    background:linear-gradient(180deg,#1b1b1b,#111);
 
-    border:1px solid var(--borda);
-
-    border-radius:25px;
+    border-radius:24px;
 
     overflow:hidden;
 
-    transition:.35s;
+    border:1px solid rgba(255,255,255,.05);
 
 }
 
@@ -977,7 +957,7 @@ footer{
 
     font-size:13px;
 
-    font-weight:600;
+    text-transform:uppercase;
 
     letter-spacing:3px;
 
@@ -985,11 +965,11 @@ footer{
 
 .artigo-info h2{
 
-    font-size:38px;
-
-    margin:20px 0;
+    font-size:34px;
 
     line-height:1.3;
+
+    margin:20px 0;
 
 }
 
@@ -997,9 +977,11 @@ footer{
 
     color:var(--cinza);
 
+    font-size:18px;
+
     line-height:1.9;
 
-    margin-bottom:30px;
+    margin-bottom:28px;
 
 }
 
@@ -1009,62 +991,19 @@ footer{
 
     gap:30px;
 
-    color:#9b9b9b;
+    color:#888;
 
     margin-bottom:35px;
 
-    font-size:15px;
-
 }
-
-/* =====================================================
-                    PÁGINA DO ARTIGO
-===================================================== */
 
 .artigo{
 
     max-width:900px;
 
-    margin:170px auto 120px;
+    margin:170px auto 80px;
 
-    padding:0 25px;
-
-}
-
-.info-artigo{
-
-    display:flex;
-
-    gap:18px;
-
-    flex-wrap:wrap;
-
-    color:#8b8b8b;
-
-    font-size:15px;
-
-    margin:25px 0 40px;
-
-}
-
-.artigo img{
-/* ========================= CAPA DO ARTIGO ========================= */
-
-.capa-artigo{
-
-    width:100%;
-
-    height:450px;
-
-    object-fit:cover;
-
-    border-radius:25px;
-
-    margin:40px 0 60px;
-
-    box-shadow:0 25px 70px rgba(0,0,0,.35);
-
-    border:1px solid var(--borda);
+    padding:0 35px;
 
 }
 
@@ -1072,391 +1011,405 @@ footer{
 
     font-size:56px;
 
-    line-height:1.2;
+    line-height:1.15;
+
+    margin-bottom:35px;
+
+}
+
+.artigo h2{
+
+    margin-top:60px;
 
     margin-bottom:20px;
 
-}
-
-.artigo h2{
-.artigo h2{
-
     color:var(--dourado);
 
-    font-size:34px;
-
-    margin-top:80px;
-
-    margin-bottom:30px;
-
-    line-height:1.3;
-
-    position:relative;
-
-    padding-top:35px;
-
 }
 
-.artigo h2::before{
+.artigo h3{
 
-    content:"";
+    margin-top:35px;
 
-    position:absolute;
-
-    top:0;
-
-    left:0;
-
-    width:80px;
-
-    height:3px;
-
-    background:var(--dourado);
-
-    border-radius:50px;
-
+    margin-bottom:15px;
 
 }
 
 .artigo p{
 
-   .artigo p{
-
     color:var(--cinza);
 
-    font-size:20px;
+    line-height:2;
 
-    line-height:2.1;
+    font-size:19px;
 
-    margin-bottom:28px;
-
-    text-align:justify;
+    margin-bottom:25px;
 
 }
 
-.artigo strong{
+.artigo ul{
 
-    color:white;
-
-}
-
-.artigo hr{
-
-    border:none;
-
-    height:1px;
-
-    background:var(--borda);
-
-    margin:60px 0;
+    margin:25px 0 25px 25px;
 
 }
 
-/* ========================= CAIXA DFC ========================= */
+.artigo li{
 
-.cta-artigo{
-
-    margin-top:80px;
-
-    padding:50px;
-
-    border-radius:25px;
-
-    background:#171717;
-
-    border:1px solid var(--borda);
-
-    text-align:center;
-
-}
-
-.cta-artigo h3{
-
-    color:var(--dourado);
-
-    font-size:32px;
-
-    margin-bottom:20px;
-
-}
-
-.cta-artigo p{
-
-    max-width:650px;
-
-    margin:auto auto 35px;
-
-}
-
-/* ========================= RESPONSIVO ========================= */
-
-@media(max-width:768px){
-
-.artigo{
-
-    margin-top:140px;
-
-    padding:0 20px;
-
-}
-
-.artigo h1{
-
-    font-size:38px;
-
-}
-
-.artigo h2{
-
-    font-size:28px;
-
-}
-
-.artigo p{
-
-    font-size:18px;
-
-    line-height:1.9;
-
-}
-
-.hero-blog{
-
-    padding:150px 25px 70px;
-
-}
-
-.hero-blog h1{
-
-    font-size:40px;
-
-}
-
-.hero-blog p{
-
-    font-size:18px;
-
-}
-
-.artigo-card{
-
-    grid-template-columns:1fr;
-
-}
-
-.artigo-card img{
-
-    height:260px;
-
-}
-
-.artigo-info{
-
-    padding:30px;
-
-}
-
-.artigo-info h2{
-
-    font-size:30px;
-
-}
-
-.meta{
-
-    flex-wrap:wrap;
-
-    gap:15px;
-
-}
-
-/* =====================================================
-            BARRA DE LEITURA
-===================================================== */
-
-.progresso-leitura{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:0%;
-
-    height:4px;
-
-    background:var(--dourado);
-
-    z-index:99999;
-
-    transition:.15s;
-
-}
-/* =====================================================
-                CAIXA DFC
-===================================================== */
-
-.cta-dfc{
-
-    margin-top:90px;
-
-    padding:60px;
-
-    background:#171717;
-
-    border:1px solid var(--borda);
-
-    border-radius:25px;
-
-    text-align:center;
-
-}
-
-.cta-dfc span{
-
-    color:var(--dourado);
-
-    letter-spacing:4px;
-
-    text-transform:uppercase;
-
-    font-size:13px;
-
-    font-weight:600;
-
-}
-
-.cta-dfc h2{
-
-    margin:25px 0;
-
-    font-size:38px;
-
-    color:white;
-
-}
-
-.cta-dfc h2::before{
-
-    display:none;
-
-}
-
-.cta-dfc p{
-
-    max-width:650px;
-
-    margin:20px auto;
+    margin-bottom:14px;
 
     color:var(--cinza);
-
-}
-
-.cta-dfc .botao{
-
-    margin-top:25px;
-
-}
-/* =====================================================
-                LEIA TAMBÉM
-===================================================== */
-
-.leia-tambem{
-
-    margin-top:100px;
-
-}
-
-.leia-tambem span{
-
-    color:var(--dourado);
-
-    letter-spacing:4px;
-
-    text-transform:uppercase;
-
-    font-size:13px;
-
-    font-weight:600;
-
-}
-
-.leia-tambem h2{
-
-    margin:20px 0 45px;
-
-    color:white;
-
-}
-
-.leia-tambem h2::before{
-
-    display:none;
-
-}
-
-.cards-blog{
-
-    display:grid;
-
-    grid-template-columns:repeat(3,1fr);
-
-    gap:25px;
-
-}
-
-.mini-card{
-
-    background:#171717;
-
-    border:1px solid var(--borda);
-
-    border-radius:20px;
-
-    padding:30px;
-
-    text-decoration:none;
-
-    transition:.35s;
-
-}
-
-.mini-card:hover{
-
-    transform:translateY(-8px);
-
-    border-color:var(--dourado);
-
-}
-
-.mini-card h3{
-
-    color:white;
-
-    margin-bottom:18px;
-
-    line-height:1.4;
-
-}
-
-.mini-card p{
-
-    color:var(--cinza);
-
-    font-size:16px;
 
     line-height:1.8;
 
 }
 
-/* Responsivo */
+.artigo strong{
 
-@media(max-width:900px){
-
-.cards-blog{
-
-grid-template-columns:1fr;
+    color:var(--branco);
 
 }
+
+
+/* ======================================================
+                RESPONSIVO TABLET
+====================================================== */
+
+@media(max-width:991px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:25px;
+
+        padding:20px 8%;
+
+    }
+
+    .menu{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:20px;
+
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding:170px 8% 90px;
+
+        gap:50px;
+
+    }
+
+    .texto{
+
+        order:1;
+
+    }
+
+    .imagem{
+
+        order:2;
+
+    }
+
+    .texto h1{
+
+        font-size:58px;
+
+    }
+
+    .texto p{
+
+        margin:auto;
+
+        margin-bottom:40px;
+
+    }
+
+    .botoes{
+
+        justify-content:center;
+
+    }
+
+    .imagem img{
+
+        max-width:430px;
+
+        width:100%;
+
+        height:auto;
+
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .portfolio-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .artigo-card{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .artigo-card img{
+
+        height:260px;
+
+    }
+
+}
+
+
+/* ======================================================
+                RESPONSIVO CELULAR
+====================================================== */
+
+@media(max-width:600px){
+
+    .navbar{
+
+        padding:18px;
+
+    }
+
+    .logo h2{
+
+        font-size:28px;
+
+    }
+
+    .menu{
+
+        gap:15px;
+
+    }
+
+    .menu a{
+
+        font-size:13px;
+
+    }
+
+    .hero{
+
+        padding:160px 25px 70px;
+
+        gap:40px;
+
+    }
+
+    .texto h1{
+
+        font-size:42px;
+
+        line-height:1.15;
+
+    }
+
+    .texto p{
+
+        font-size:17px;
+
+        line-height:1.8;
+
+    }
+
+    .subtitulo{
+
+        letter-spacing:3px;
+
+        font-size:12px;
+
+    }
+
+    .imagem{
+
+        width:100%;
+
+    }
+
+    .imagem img{
+
+        width:100%;
+
+        max-width:320px;
+
+        height:auto;
+
+        object-fit:contain;
+
+        display:block;
+
+        margin:auto;
+
+    }
+
+    .titulo-secao h2{
+
+    font-size:54px;
+
+    margin-top:20px;
+
+    line-height:1.2;
+
+    letter-spacing:-1px;
+
+    }
+    .sobre-conteudo h2{
+
+    font-size:54px;
+
+    margin:25px 0 35px;
+
+    }
+
+    .contato h2{
+
+        font-size:34px;
+
+    }
+
+    .hero-blog{
+
+        padding:160px 25px 70px;
+
+    }
+
+    .hero-blog h1{
+
+        font-size:36px;
+
+    }
+
+    .hero-blog p{
+
+        font-size:17px;
+
+    }
+
+    .artigo-info{
+
+        padding:25px;
+
+    }
+
+    .artigo-info h2{
+
+        font-size:28px;
+
+    }
+
+    .artigo-info p{
+
+        font-size:16px;
+
+    }
+
+    .meta{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+    .artigo{
+
+        margin-top:150px;
+
+    }
+
+    .artigo h1{
+
+        font-size:34px;
+
+    }
+
+    .artigo h2{
+
+        font-size:28px;
+
+    }
+
+ 
+
+    .botao-secundario{
+
+        width:100%;
+
+    }
+
+    .whatsapp{
+
+        right:18px;
+
+        bottom:18px;
+
+        padding:15px 22px;
+
+        font-size:14px;
+
+    }
+
+}
+
+
+
+/* ======================================================
+            EFEITO PREMIUM HERO
+====================================================== */
+
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-200px;
+
+    top:120px;
+
+    width:450px;
+
+    height:450px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(199,164,106,.08),
+
+        transparent 70%
+
+    );
+
+    filter:blur(80px);
+
+    z-index:-1;
+
+}
+
+
+
 
