@@ -1209,9 +1209,11 @@ footer{
 
     .hero{
 
-        padding:160px 25px 70px;
+    padding:160px 25px 70px;
 
-        gap:40px;
+    gap:40px;
+
+    justify-content:flex-start;
 
     }
 
