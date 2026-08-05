@@ -1199,6 +1199,10 @@ footer{
 
         gap:15px;
 
+        justify-content:center;
+
+        flex-wrap:wrap;
+
     }
 
     .menu a{
@@ -1207,13 +1211,33 @@ footer{
 
     }
 
+    /* HERO */
+
     .hero{
 
-    padding:160px 25px 70px;
+        min-height:auto;
 
-    gap:40px;
+        padding:150px 25px 70px;
 
-    justify-content:flex-start;
+        display:flex;
+
+        flex-direction:column;
+
+        justify-content:flex-start;
+
+        align-items:center;
+
+        gap:35px;
+
+        text-align:center;
+
+    }
+
+    .texto{
+
+        width:100%;
+
+        order:1;
 
     }
 
@@ -1223,6 +1247,8 @@ footer{
 
         line-height:1.15;
 
+        letter-spacing:-1px;
+
     }
 
     .texto p{
@@ -1230,6 +1256,10 @@ footer{
         font-size:17px;
 
         line-height:1.8;
+
+        margin:0 auto 40px;
+
+        max-width:500px;
 
     }
 
@@ -1241,9 +1271,40 @@ footer{
 
     }
 
+    .botoes{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:center;
+
+        gap:15px;
+
+        width:100%;
+
+    }
+
+    .botao,
+    .botao-secundario{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
     .imagem{
 
         width:100%;
+
+        order:2;
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
 
     }
 
@@ -1263,30 +1324,49 @@ footer{
 
     }
 
+
+    /* SERVIÇOS */
+
     .titulo-secao h2{
 
-    font-size:54px;
+        font-size:42px;
 
-    margin-top:20px;
+        margin-top:20px;
 
-    line-height:1.2;
+        line-height:1.2;
 
-    letter-spacing:-1px;
+        letter-spacing:-1px;
 
     }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* SOBRE */
+
     .sobre-conteudo h2{
 
-    font-size:54px;
+        font-size:42px;
 
-    margin:25px 0 35px;
+        margin:25px 0 35px;
 
     }
+
+
+    /* CONTATO */
 
     .contato h2{
 
         font-size:34px;
 
     }
+
+
+    /* BLOG */
 
     .hero-blog{
 
@@ -1350,13 +1430,8 @@ footer{
 
     }
 
- 
 
-    .botao-secundario{
-
-        width:100%;
-
-    }
+    /* WHATSAPP */
 
     .whatsapp{
 
@@ -1371,7 +1446,6 @@ footer{
     }
 
 }
-
 
 
 /* ======================================================
