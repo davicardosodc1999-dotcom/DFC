@@ -1487,5 +1487,70 @@ footer{
 }
 
 
+/* ===== AJUSTES PARA CELULAR ===== */
+
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+    .navbar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+
+    .logo {
+        justify-self: start;
+    }
+
+    .menu {
+        justify-self: center;
+    }
+
+
+    /* HERO */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    /* TEXTO DO HERO */
+    .texto {
+        width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+
+    .texto h1 {
+        text-align: center;
+    }
+
+    .texto p {
+        text-align: center;
+    }
+
+    /* BOTÕES */
+    .botoes {
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* IMAGEM */
+    .imagem {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .imagem img {
+        display: block;
+        margin: 0 auto;
+    }
+
+}
+
+
 
 
