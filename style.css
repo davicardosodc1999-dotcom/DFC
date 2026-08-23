@@ -1953,3 +1953,141 @@ a:focus-visible,button:focus-visible{outline:2px solid #9dbb8c;outline-offset:5p
 .artigo{max-width:900px!important;margin:0 auto!important;padding:150px 28px 110px!important;color:#c5bcae!important}.artigo h1{font-family:Georgia,serif!important;font-size:clamp(3rem,7vw,6.3rem)!important;line-height:.94!important;letter-spacing:-.05em!important;font-weight:400!important;color:#e9e1d4!important}.artigo h2{font-family:Georgia,serif!important;font-size:clamp(2rem,4vw,3.3rem)!important;font-weight:400!important;color:#d8d0c3!important;margin-top:70px!important;line-height:1.05!important}.artigo h3{font-family:Georgia,serif!important;color:#b8c4ad!important;font-weight:400!important}.artigo p,.artigo li{font-size:1.08rem!important;line-height:1.9!important;color:#a9a094!important}.artigo strong{color:#ddd4c7!important}.artigo a{color:#9fb292!important;text-decoration-color:rgba(159,178,146,.35)!important}.meta,.info-artigo{color:#777066!important;letter-spacing:.06em!important}.capa-artigo{border-radius:26px!important;overflow:hidden!important;box-shadow:0 35px 80px rgba(0,0,0,.32)!important}.cta-artigo,.cta-dfc{margin-top:70px!important;padding:38px!important;border-radius:25px!important;background:radial-gradient(circle at 100% 0%,rgba(80,120,83,.13),transparent 32%),linear-gradient(145deg,#1d160f,#10100c)!important;border:1px solid rgba(255,255,255,.09)!important}.leia-tambem{margin-top:65px!important;padding-top:35px!important;border-top:1px solid rgba(255,255,255,.09)!important}.mini-card{background:#15110d!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:18px!important}
 @media(max-width:650px){.hero-blog{min-height:52vh!important;padding:125px 18px 65px!important}.hero-blog h1{font-size:clamp(3rem,14vw,4.7rem)!important}.artigo{padding:120px 19px 80px!important}.artigo h1{font-size:clamp(2.8rem,13vw,4.5rem)!important}.artigo h2{font-size:clamp(1.9rem,9vw,2.8rem)!important;margin-top:52px!important}.artigo p,.artigo li{font-size:1rem!important;line-height:1.82!important}.artigo-info{padding:22px!important}.cta-artigo,.cta-dfc{padding:27px 22px!important;margin-top:50px!important}.capa-artigo{border-radius:18px!important}}
 .vine-progress{height:12px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}.vine-progress__growth{top:2px;height:6px;border-radius:0 90% 55% 0;background:linear-gradient(180deg,#819061 0%,#425732 23%,#253a21 52%,#181b11 76%,#66482d 100%);box-shadow:inset 0 1px 1px rgba(218,229,184,.28),inset 0 -2px 2px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.7),0 0 12px rgba(83,120,67,.2);transform-origin:left center}.vine-progress__growth:before{content:"";position:absolute;right:-5px;top:-5px;width:18px;height:16px;border-radius:80% 10% 75% 15%;background:radial-gradient(circle at 30% 25%,#9dad78 0 9%,transparent 10%),linear-gradient(145deg,#718a55,#334829 65%,#172315);box-shadow:inset 1px 1px rgba(255,255,255,.16),3px 4px 8px rgba(0,0,0,.45);transform:rotate(-28deg);animation:vineTip 3s ease-in-out infinite alternate}.vine-progress__growth:after{content:"";position:absolute;right:8px;top:4px;width:13px;height:9px;border-radius:15% 80% 10% 75%;background:linear-gradient(145deg,#60794a,#293d25);box-shadow:2px 3px 6px rgba(0,0,0,.4);transform:rotate(32deg)}@keyframes vineTip{from{transform:rotate(-25deg) scale(.94)}to{transform:rotate(-34deg) scale(1.08)}}
+
+/* ==================================================
+   DFC TRAIL PROGRESS
+   Organic footsteps replacing the old vine
+   ================================================== */
+
+.vine-progress{
+    display:none !important;
+}
+
+.trail-progress{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:16px;
+    z-index:99999;
+    pointer-events:none;
+    overflow:hidden;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8,7,5,.96),
+            rgba(14,11,8,.78) 60%,
+            transparent
+        );
+}
+
+.trail-progress__path{
+    position:absolute;
+    inset:0;
+    opacity:.95;
+}
+
+.trail-progress__path::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:7px;
+    height:1px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(112,82,53,.08),
+            rgba(112,82,53,.28),
+            rgba(84,111,70,.20),
+            rgba(112,82,53,.08)
+        );
+}
+
+.trail-progress__steps{
+    position:absolute;
+    left:0;
+    top:0;
+    width:0%;
+    height:100%;
+    overflow:hidden;
+    filter:
+        drop-shadow(0 2px 2px rgba(0,0,0,.9))
+        drop-shadow(0 0 5px rgba(91,119,75,.12));
+}
+
+/* repeating pairs of subtle trail marks */
+.trail-progress__steps::before{
+    content:"";
+    position:absolute;
+    left:4px;
+    top:2px;
+    width:calc(100vw - 8px);
+    height:12px;
+
+    background-image:
+        radial-gradient(
+            ellipse 3px 5px at 6px 3px,
+            #8b704f 0%,
+            #674d34 38%,
+            #392a1e 70%,
+            transparent 74%
+        ),
+        radial-gradient(
+            ellipse 3px 5px at 15px 9px,
+            #71805c 0%,
+            #4c5d40 38%,
+            #283124 70%,
+            transparent 74%
+        );
+
+    background-size:34px 12px;
+    background-repeat:repeat-x;
+
+    transform:rotate(-2deg);
+
+    opacity:.92;
+}
+
+/* soft earth glow underneath the walked path */
+.trail-progress__steps::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:6px;
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(113,80,50,.5),
+            rgba(76,105,65,.38),
+            rgba(140,106,67,.55)
+        );
+
+    filter:blur(4px);
+    opacity:.45;
+}
+
+@media(max-width:650px){
+
+    .trail-progress{
+        height:14px;
+    }
+
+    .trail-progress__steps::before{
+        background-size:29px 11px;
+        transform:rotate(-1deg);
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .trail-progress__steps{
+        transition:none !important;
+    }
+
+}
+
